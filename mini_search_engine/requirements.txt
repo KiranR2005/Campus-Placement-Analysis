@@ -1,0 +1,8 @@
+# Project 2: Mini Search Engine Dependencies
+requests
+beautifulsoup4
+nltk
+numpy
+pandas
+streamlit
+pytest

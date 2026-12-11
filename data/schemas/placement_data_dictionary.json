@@ -1,0 +1,221 @@
+{
+  "dataset_name": "campus_placement_synthetic_9000",
+  "is_synthetic": true,
+  "provenance_notice": "Reproducible synthetic dataset generated with seed=42 to match the 9,000-row, 21-attribute schema specified in CAMPUS PLACEMENT ANALYTICS -hvk.pdf. Not genuine student records. Original 215-row Kaggle dataset preserved separately.",
+  "row_count": 9000,
+  "column_count": 21,
+  "placed_count": 5497,
+  "not_placed_count": 3503,
+  "fields": [
+    {
+      "name": "student_id",
+      "pandas_dtype": "object",
+      "logical_type": "string",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 9000,
+      "ml_role": "Identifier - exclude from ML",
+      "description": "Unique synthetic student identifier (STU00001-STU09000)"
+    },
+    {
+      "name": "gender",
+      "pandas_dtype": "object",
+      "logical_type": "categorical",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 2,
+      "ml_role": "Predictor",
+      "description": "Student gender (M / F)"
+    },
+    {
+      "name": "branch",
+      "pandas_dtype": "object",
+      "logical_type": "categorical",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 6,
+      "ml_role": "Predictor",
+      "description": "Academic engineering branch (CSE, IT, ECE, MECH, CIVIL, EEE)"
+    },
+    {
+      "name": "college_tier",
+      "pandas_dtype": "object",
+      "logical_type": "categorical",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 3,
+      "ml_role": "Predictor",
+      "description": "Institution tier (Tier 1, Tier 2, Tier 3)"
+    },
+    {
+      "name": "cgpa",
+      "pandas_dtype": "float64",
+      "logical_type": "float",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 514,
+      "ml_role": "Predictor",
+      "description": "Cumulative Grade Point Average on 0-10 scale"
+    },
+    {
+      "name": "ssc_p",
+      "pandas_dtype": "float64",
+      "logical_type": "float",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 3060,
+      "ml_role": "Predictor",
+      "description": "10th grade percentage score (0-100)"
+    },
+    {
+      "name": "hsc_p",
+      "pandas_dtype": "float64",
+      "logical_type": "float",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 3173,
+      "ml_role": "Predictor",
+      "description": "12th grade percentage score (0-100)"
+    },
+    {
+      "name": "coding_score",
+      "pandas_dtype": "float64",
+      "logical_type": "float",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 4110,
+      "ml_role": "Predictor",
+      "description": "Technical coding assessment score (0-100)"
+    },
+    {
+      "name": "communication_score",
+      "pandas_dtype": "float64",
+      "logical_type": "float",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 3790,
+      "ml_role": "Predictor",
+      "description": "Communication assessment score (0-100)"
+    },
+    {
+      "name": "aptitude_score",
+      "pandas_dtype": "float64",
+      "logical_type": "float",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 3888,
+      "ml_role": "Predictor",
+      "description": "Quantitative/logical aptitude score (0-100)"
+    },
+    {
+      "name": "resume_score",
+      "pandas_dtype": "float64",
+      "logical_type": "float",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 3281,
+      "ml_role": "Predictor",
+      "description": "Automated resume benchmark score (0-100)"
+    },
+    {
+      "name": "backlogs",
+      "pandas_dtype": "int32",
+      "logical_type": "integer",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 6,
+      "ml_role": "Predictor",
+      "description": "Active/historical academic backlogs count (0-5)"
+    },
+    {
+      "name": "internships",
+      "pandas_dtype": "int32",
+      "logical_type": "integer",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 5,
+      "ml_role": "Predictor",
+      "description": "Completed internships count (0-4)"
+    },
+    {
+      "name": "projects",
+      "pandas_dtype": "int32",
+      "logical_type": "integer",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 7,
+      "ml_role": "Predictor",
+      "description": "Completed technical projects count (0-6)"
+    },
+    {
+      "name": "skills",
+      "pandas_dtype": "object",
+      "logical_type": "string",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 2369,
+      "ml_role": "Predictor / Skill Gap input",
+      "description": "Comma-separated technical skill tags"
+    },
+    {
+      "name": "target_role",
+      "pandas_dtype": "object",
+      "logical_type": "categorical",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 8,
+      "ml_role": "Predictor / Skill Gap benchmark",
+      "description": "Candidate target job role"
+    },
+    {
+      "name": "placement_status",
+      "pandas_dtype": "object",
+      "logical_type": "categorical",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 2,
+      "ml_role": "Classification target",
+      "description": "Placement outcome ('Placed' / 'Not Placed')"
+    },
+    {
+      "name": "company_type",
+      "pandas_dtype": "object",
+      "logical_type": "categorical",
+      "nullable": true,
+      "null_count": 3503,
+      "unique_count": 4,
+      "ml_role": "Post-placement only (exclude from placement prediction)",
+      "description": "Hiring company category for Placed rows; NULL for Not Placed"
+    },
+    {
+      "name": "company_name",
+      "pandas_dtype": "object",
+      "logical_type": "string",
+      "nullable": true,
+      "null_count": 3503,
+      "unique_count": 20,
+      "ml_role": "Post-placement only (exclude from placement prediction)",
+      "description": "Hiring company name for Placed rows; NULL for Not Placed"
+    },
+    {
+      "name": "salary_lpa",
+      "pandas_dtype": "float64",
+      "logical_type": "float",
+      "nullable": true,
+      "null_count": 3503,
+      "unique_count": 1538,
+      "ml_role": "Regression target (Placed only; leakage for classification)",
+      "description": "Annual CTC package in LPA for Placed rows; NULL for Not Placed"
+    },
+    {
+      "name": "cohort_year",
+      "pandas_dtype": "int32",
+      "logical_type": "integer",
+      "nullable": false,
+      "null_count": 0,
+      "unique_count": 4,
+      "ml_role": "Cohort trend dimension",
+      "description": "Graduating placement cohort year (2022-2025)"
+    }
+  ]
+}
