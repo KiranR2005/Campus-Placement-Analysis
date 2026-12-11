@@ -1,0 +1,37 @@
+# Data Manipulation & Analysis
+pandas
+numpy
+scipy
+
+# Database & Environment Configuration
+mysql-connector-python
+SQLAlchemy
+python-dotenv
+
+# Machine Learning
+scikit-learn
+joblib
+
+# Data Visualization
+matplotlib
+seaborn
+plotly
+
+# Interactive Dashboard & REST Backend
+streamlit
+fastapi
+uvicorn
+python-multipart
+
+# Report Exports & AI Assistant
+openpyxl
+huggingface_hub
+
+# Text Processing & Corpus Retrieval (Mini Search Engine)
+nltk
+requests
+beautifulsoup4
+
+# Testing
+pytest
+httpx
