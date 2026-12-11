@@ -1,0 +1,178 @@
+{
+  "best_model_key": "logistic_regression",
+  "best_model_name": "Logistic Regression",
+  "selection_criterion": "Highest 5-fold Stratified CV ROC-AUC on training split (tie-break: CV F1, Test F1)",
+  "train_size": 172,
+  "test_size": 43,
+  "random_state": 42,
+  "features": [
+    "ssc_p",
+    "hsc_p",
+    "degree_p",
+    "etest_p",
+    "mba_p",
+    "gender",
+    "ssc_b",
+    "hsc_b",
+    "hsc_s",
+    "degree_t",
+    "workex",
+    "specialisation"
+  ],
+  "excluded_features": [
+    "sl_no",
+    "salary"
+  ],
+  "class_labels": [
+    "Not Placed",
+    "Placed"
+  ],
+  "model_files": {
+    "logistic_regression": "logistic_regression_pipeline.joblib",
+    "decision_tree": "decision_tree_pipeline.joblib",
+    "random_forest": "random_forest_pipeline.joblib"
+  },
+  "model_configs": {
+    "logistic_regression": {
+      "display_name": "Logistic Regression",
+      "params": {
+        "max_iter": 1000,
+        "class_weight": "balanced",
+        "random_state": 42
+      }
+    },
+    "decision_tree": {
+      "display_name": "Decision Tree",
+      "params": {
+        "max_depth": 4,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced",
+        "random_state": 42
+      }
+    },
+    "random_forest": {
+      "display_name": "Random Forest",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 6,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced",
+        "random_state": 42
+      }
+    }
+  },
+  "metrics": [
+    {
+      "model_key": "logistic_regression",
+      "model_name": "Logistic Regression",
+      "train_accuracy": 0.8895,
+      "cv_accuracy_mean": 0.8484,
+      "cv_f1_mean": 0.8834,
+      "cv_roc_auc_mean": 0.9386,
+      "test_accuracy": 0.8605,
+      "test_precision": 0.9615,
+      "test_recall": 0.8333,
+      "test_f1": 0.8929,
+      "test_roc_auc": 0.9385,
+      "overfitting_gap": 0.0291
+    },
+    {
+      "model_key": "decision_tree",
+      "model_name": "Decision Tree",
+      "train_accuracy": 0.8547,
+      "cv_accuracy_mean": 0.7551,
+      "cv_f1_mean": 0.8099,
+      "cv_roc_auc_mean": 0.8248,
+      "test_accuracy": 0.7674,
+      "test_precision": 0.9545,
+      "test_recall": 0.7,
+      "test_f1": 0.8077,
+      "test_roc_auc": 0.8744,
+      "overfitting_gap": 0.0872
+    },
+    {
+      "model_key": "random_forest",
+      "model_name": "Random Forest",
+      "train_accuracy": 0.9826,
+      "cv_accuracy_mean": 0.8313,
+      "cv_f1_mean": 0.8729,
+      "cv_roc_auc_mean": 0.9172,
+      "test_accuracy": 0.8837,
+      "test_precision": 0.8788,
+      "test_recall": 0.9667,
+      "test_f1": 0.9206,
+      "test_roc_auc": 0.9513,
+      "overfitting_gap": 0.0988
+    }
+  ],
+  "cv_summary": [
+    {
+      "model_key": "logistic_regression",
+      "model_name": "Logistic Regression",
+      "cv_accuracy_mean": 0.8484,
+      "cv_accuracy_std": 0.064,
+      "cv_precision_mean": 0.9204,
+      "cv_recall_mean": 0.8551,
+      "cv_f1_mean": 0.8834,
+      "cv_f1_std": 0.0534,
+      "cv_roc_auc_mean": 0.9386,
+      "cv_roc_auc_std": 0.0456
+    },
+    {
+      "model_key": "decision_tree",
+      "model_name": "Decision Tree",
+      "cv_accuracy_mean": 0.7551,
+      "cv_accuracy_std": 0.0756,
+      "cv_precision_mean": 0.851,
+      "cv_recall_mean": 0.7783,
+      "cv_f1_mean": 0.8099,
+      "cv_f1_std": 0.0717,
+      "cv_roc_auc_mean": 0.8248,
+      "cv_roc_auc_std": 0.1151
+    },
+    {
+      "model_key": "random_forest",
+      "model_name": "Random Forest",
+      "cv_accuracy_mean": 0.8313,
+      "cv_accuracy_std": 0.105,
+      "cv_precision_mean": 0.8781,
+      "cv_recall_mean": 0.8804,
+      "cv_f1_mean": 0.8729,
+      "cv_f1_std": 0.09,
+      "cv_roc_auc_mean": 0.9172,
+      "cv_roc_auc_std": 0.0698
+    }
+  ],
+  "confusion_matrices": {
+    "logistic_regression": [
+      [
+        12,
+        1
+      ],
+      [
+        5,
+        25
+      ]
+    ],
+    "decision_tree": [
+      [
+        12,
+        1
+      ],
+      [
+        9,
+        21
+      ]
+    ],
+    "random_forest": [
+      [
+        9,
+        4
+      ],
+      [
+        1,
+        29
+      ]
+    ]
+  }
+}

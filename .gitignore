@@ -35,9 +35,8 @@ ENV/
 */.ipynb_checkpoints/*
 
 # Datasets & Trained Models
-data/raw/*
-data/processed/*
-models/*
+# Preserved in repo so the full ML, SQLite, and Search suite runs out-of-the-box after cloning.
+# Add *.joblib or large CSV patterns below if your team moves artifacts to external storage.
 
 # Testing, Coverage & Logs
 .pytest_cache/
@@ -50,3 +49,12 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Node / React Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local SQLite Backups
+database/backups/

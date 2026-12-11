@@ -1,6 +1,6 @@
 # CampusPlacementAI — Campus Placement Analytics, Prediction, Mini Search Engine & Agentic AI System
 
-A modular, test-verified academic platform unifying **Project 1 (Campus Placement Analytics, ML, SQLite/SQL Lab, Skill Gap, Reports, AI & Agentic Workspace)** and **Project 2 (Mini Search Engine — Wikipedia & Student-Profile Search)** under one Streamlit entry point (`main.py`).
+A modular, test-verified academic platform unifying **Project 1 (Campus Placement Analytics, ML, SQLite/SQL Lab, Skill Gap, Reports, AI & Agentic Workspace)** and **Project 2 (Mini Search Engine — Wikipedia & Student-Profile Search)** featuring a modern **React + Vite + FastAPI** web application alongside the preserved legacy **Streamlit** UI (`main.py`).
 
 ---
 
@@ -8,8 +8,22 @@ A modular, test-verified academic platform unifying **Project 1 (Campus Placemen
 
 ```text
 Campus_Placement_Analytics/
-├── main.py                                      # Unified 16-section Streamlit application
-├── requirements.txt                             # Python dependencies
+├── backend/                                     # FastAPI REST API wrapping SQLite, ML, Search & AI modules
+│   └── app/
+│       ├── main.py                              # FastAPI application entrypoint & CORS setup
+│       ├── routers/                             # health, dashboard, datasets, predictions, search, sql_lab, ai_agent, reports_monitoring
+│       ├── services/                            # Analytics & dataset upload/mapping services
+│       ├── dependencies/                        # Cached DB & search index providers
+│       └── schemas/                             # Pydantic v2 request schemas
+├── frontend/                                    # Primary React + Vite + Recharts + Axios UI
+│   ├── package.json                             # React 18, Vite 5, React Router, Recharts, Lucide, Axios, Vitest
+│   └── src/
+│       ├── pages/                               # Dashboard, Analytics, Dataset & Quality, ML & Skill Gap, DSA Search, SQL Lab, AI & Agent, Reports
+│       ├── components/                          # TopNavbar, Common UI, ToastProvider, Recharts components
+│       ├── context/ThemeContext.jsx             # Light/Dark theme persistence
+│       └── api/client.js                        # Axios REST API client
+├── main.py                                      # Preserved legacy unified Streamlit application
+├── requirements.txt                             # Python backend & ML dependencies
 ├── .env.example                                 # Template for optional MySQL & Hugging Face tokens
 ├── data/
 │   ├── campus_placement.db                      # Primary SQLite database (9,000 records + versions + audit logs)
@@ -50,23 +64,39 @@ Campus_Placement_Analytics/
 
 ## Setup & Execution
 
-1. **Install dependencies:**
+### 1. Primary Full-Stack Application (React + FastAPI)
+
+1. **Install Python backend dependencies:**
    ```powershell
    pip install -r requirements.txt
    ```
-2. **Optional environment secrets (`.env`):**
-   - Copy `.env.example` to `.env` if you want to enable live **Hugging Face AI Assistant** responses (`HUGGINGFACE_API_TOKEN`) or optional **MySQL** (`MYSQL_*`).
-   - Without `.env`, the application runs completely using **SQLite (`data/campus_placement.db`)** and **grounded local AI fallback mode**.
-3. **Launch the Unified Application (all 16 sections):**
+2. **Start the FastAPI REST backend (port 8000):**
    ```powershell
-   python -m streamlit run main.py
+   uvicorn backend.app.main:app --reload --port 8000
    ```
-4. **Or launch individual standalone modules:**
+3. **Install & start the React frontend (port 5173):**
    ```powershell
-   python -m streamlit run dashboard/app.py
-   python -m streamlit run mini_search_engine/dashboard/app.py
+   cd frontend
+   npm install
+   npm run dev
    ```
-5. **Run all tests:**
-   ```powershell
-   python -m pytest mini_search_engine/tests/ tests/ -v
-   ```
+4. **Open in browser:**
+   - Primary React UI: `http://localhost:5173`
+   - FastAPI Interactive Docs: `http://127.0.0.1:8000/docs`
+
+### 2. Optional Environment Secrets (`.env`)
+- Copy `.env.example` to `.env` if you want to enable live **Hugging Face AI Assistant** responses (`HUGGINGFACE_API_TOKEN`) or optional **MySQL** (`MYSQL_*`).
+- Without `.env`, the application runs completely using **SQLite (`data/campus_placement.db`)** and **grounded local AI fallback mode**.
+
+### 3. Legacy Streamlit Interfaces (Preserved)
+```powershell
+python -m streamlit run main.py
+python -m streamlit run dashboard/app.py
+python -m streamlit run mini_search_engine/dashboard/app.py
+```
+
+### 4. Automated Test Suites
+```powershell
+python -m pytest mini_search_engine/tests/ tests/ -v
+cd frontend; npm test; npm run build
+```

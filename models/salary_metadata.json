@@ -1,0 +1,47 @@
+{
+  "best_model_key": "linear_regression",
+  "best_model_name": "Linear Regression",
+  "train_size": 4397,
+  "test_size": 1100,
+  "target": "salary_lpa",
+  "metrics": [
+    {
+      "model_key": "linear_regression",
+      "model_name": "Linear Regression",
+      "train_r2": 0.4845,
+      "cv_r2_mean": 0.4756,
+      "cv_mae_mean": 2.2841,
+      "cv_rmse_mean": 2.9345,
+      "test_r2": 0.5245,
+      "test_mae": 2.1572,
+      "test_rmse": 2.8255
+    },
+    {
+      "model_key": "decision_tree_regressor",
+      "model_name": "Decision Tree Regressor",
+      "train_r2": 0.5334,
+      "cv_r2_mean": 0.4015,
+      "cv_mae_mean": 2.4407,
+      "cv_rmse_mean": 3.1344,
+      "test_r2": 0.4394,
+      "test_mae": 2.3677,
+      "test_rmse": 3.068
+    },
+    {
+      "model_key": "random_forest_regressor",
+      "model_name": "Random Forest Regressor",
+      "train_r2": 0.688,
+      "cv_r2_mean": 0.4557,
+      "cv_mae_mean": 2.3338,
+      "cv_rmse_mean": 2.9896,
+      "test_r2": 0.5018,
+      "test_mae": 2.2255,
+      "test_rmse": 2.892
+    }
+  ],
+  "model_files": {
+    "linear_regression": "salary_linear_regression_pipeline.joblib",
+    "decision_tree_regressor": "salary_decision_tree_regressor_pipeline.joblib",
+    "random_forest_regressor": "salary_random_forest_regressor_pipeline.joblib"
+  }
+}

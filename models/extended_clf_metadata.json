@@ -1,0 +1,162 @@
+{
+  "best_model_key": "logistic_regression",
+  "best_model_name": "Logistic Regression",
+  "train_size": 7200,
+  "test_size": 1800,
+  "features": [
+    "cgpa",
+    "ssc_p",
+    "hsc_p",
+    "coding_score",
+    "communication_score",
+    "aptitude_score",
+    "resume_score",
+    "backlogs",
+    "internships",
+    "projects",
+    "skill_count",
+    "gender",
+    "branch",
+    "college_tier",
+    "target_role"
+  ],
+  "excluded_features": [
+    "student_id",
+    "placement_status",
+    "company_type",
+    "company_name",
+    "salary_lpa"
+  ],
+  "metrics": [
+    {
+      "model_key": "logistic_regression",
+      "model_name": "Logistic Regression",
+      "cv_accuracy_mean": 0.7247,
+      "cv_f1_mean": 0.7623,
+      "cv_roc_auc_mean": 0.8054,
+      "test_accuracy": 0.7289,
+      "test_precision": 0.8102,
+      "test_recall": 0.7261,
+      "test_f1": 0.7658,
+      "test_roc_auc": 0.8073
+    },
+    {
+      "model_key": "decision_tree",
+      "model_name": "Decision Tree",
+      "cv_accuracy_mean": 0.6871,
+      "cv_f1_mean": 0.7279,
+      "cv_roc_auc_mean": 0.7557,
+      "test_accuracy": 0.6883,
+      "test_precision": 0.7701,
+      "test_recall": 0.6979,
+      "test_f1": 0.7322,
+      "test_roc_auc": 0.7498
+    },
+    {
+      "model_key": "random_forest",
+      "model_name": "Random Forest",
+      "cv_accuracy_mean": 0.724,
+      "cv_f1_mean": 0.7676,
+      "cv_roc_auc_mean": 0.7936,
+      "test_accuracy": 0.7233,
+      "test_precision": 0.7915,
+      "test_recall": 0.7425,
+      "test_f1": 0.7662,
+      "test_roc_auc": 0.7952
+    }
+  ],
+  "confusion_matrices": {
+    "logistic_regression": [
+      [
+        514,
+        187
+      ],
+      [
+        301,
+        798
+      ]
+    ],
+    "decision_tree": [
+      [
+        472,
+        229
+      ],
+      [
+        332,
+        767
+      ]
+    ],
+    "random_forest": [
+      [
+        486,
+        215
+      ],
+      [
+        283,
+        816
+      ]
+    ]
+  },
+  "rf_top_importances": [
+    {
+      "feature": "cgpa",
+      "importance": 0.2466
+    },
+    {
+      "feature": "backlogs",
+      "importance": 0.1368
+    },
+    {
+      "feature": "coding_score",
+      "importance": 0.1061
+    },
+    {
+      "feature": "communication_score",
+      "importance": 0.0823
+    },
+    {
+      "feature": "resume_score",
+      "importance": 0.0625
+    },
+    {
+      "feature": "internships",
+      "importance": 0.0593
+    },
+    {
+      "feature": "aptitude_score",
+      "importance": 0.0578
+    },
+    {
+      "feature": "hsc_p",
+      "importance": 0.0548
+    },
+    {
+      "feature": "ssc_p",
+      "importance": 0.054
+    },
+    {
+      "feature": "projects",
+      "importance": 0.0414
+    },
+    {
+      "feature": "skill_count",
+      "importance": 0.0185
+    },
+    {
+      "feature": "college_tier_Tier 3",
+      "importance": 0.0097
+    },
+    {
+      "feature": "college_tier_Tier 1",
+      "importance": 0.0088
+    },
+    {
+      "feature": "branch_CSE",
+      "importance": 0.0066
+    },
+    {
+      "feature": "college_tier_Tier 2",
+      "importance": 0.0063
+    }
+  ]
+}
